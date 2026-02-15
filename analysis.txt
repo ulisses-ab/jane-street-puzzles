@@ -1,0 +1,264 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls   s/call   s/call  name    
+ 34.57     10.72    10.72 17339003     0.00     0.00  generate_translations(std::bitset<169ul> const&)
+ 28.96     19.70     8.98 977575737     0.00     0.00  generate_border(std::bitset<169ul> const&)
+  9.80     22.74     3.04 71113660     0.00     0.00  flood_fill(int, int, std::bitset<169ul>)
+  6.29     24.69     1.95  2182339     0.00     0.00  generate_possible_new_tiles(std::bitset<169ul>, int, std::bitset<169ul>)
+  5.03     26.25     1.56 17458712     0.00     0.00  normalize(std::bitset<169ul> const&)
+  4.35     27.60     1.35  2182339     0.00     0.00  generate_all_placements(std::bitset<169ul> const&)
+  4.00     28.84     1.24  8729356     0.00     0.00  rotate90(std::bitset<169ul>)
+  2.84     29.72     0.88 138712005     0.00     0.00  void std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > >::_M_realloc_insert<std::bitset<169ul> >(__gnu_cxx::__normal_iterator<std::bitset<169ul>*, std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > > >, std::bitset<169ul>&&)
+  2.23     30.41     0.69  8729356     0.00     0.00  mirror(std::bitset<169ul>)
+  0.55     30.58     0.17  5703058     0.00     0.00  impossible(int, std::bitset<169ul>)
+  0.45     30.72     0.14        1     0.14    30.90  backtrack()
+  0.35     30.83     0.11  2182339     0.00     0.00  generate_orientations(std::bitset<169ul> const&)
+  0.35     30.94     0.11                             _init
+  0.13     30.98     0.04  8697696     0.00     0.00  void std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > >::_M_realloc_insert<std::bitset<169ul> const&>(__gnu_cxx::__normal_iterator<std::bitset<169ul>*, std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > > >, std::bitset<169ul> const&)
+  0.10     31.01     0.03  5703233     0.00     0.00  std::_Hashtable<std::bitset<169ul>, std::bitset<169ul>, std::allocator<std::bitset<169ul> >, std::__detail::_Identity, std::equal_to<std::bitset<169ul> >, std::hash<std::bitset<169ul> >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_insert_unique_node(unsigned long, unsigned long, std::__detail::_Hash_node<std::bitset<169ul>, false>*, unsigned long)
+  0.00     31.01     0.00   506943     0.00     0.00  std::_Hashtable<std::bitset<169ul>, std::bitset<169ul>, std::allocator<std::bitset<169ul> >, std::__detail::_Identity, std::equal_to<std::bitset<169ul> >, std::hash<std::bitset<169ul> >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_rehash(unsigned long, unsigned long const&)
+  0.00     31.01     0.00        5     0.00     0.00  print(std::bitset<169ul>)
+  0.00     31.01     0.00        5     0.00     0.00  void std::vector<Backtrack, std::allocator<Backtrack> >::_M_realloc_insert<Backtrack>(__gnu_cxx::__normal_iterator<Backtrack*, std::vector<Backtrack, std::allocator<Backtrack> > >, Backtrack&&)
+  0.00     31.01     0.00        2     0.00     0.00  std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > >::_M_default_append(unsigned long)
+  0.00     31.01     0.00        1     0.00     0.00  make_left_mask()
+  0.00     31.01     0.00        1     0.00     0.00  make_right_mask()
+  0.00     31.01     0.00        1     0.00     0.00  OG::OG()
+  0.00     31.01     0.00        1     0.00     0.00  frame_dummy
+
+ %         the percentage of the total running time of the
+time       program used by this function.
+
+cumulative a running sum of the number of seconds accounted
+ seconds   for by this function and those listed above it.
+
+ self      the number of seconds accounted for by this
+seconds    function alone.  This is the major sort for this
+           listing.
+
+calls      the number of times this function was invoked, if
+           this function is profiled, else blank.
+
+ self      the average number of milliseconds spent in this
+ms/call    function per call, if this function is profiled,
+	   else blank.
+
+ total     the average number of milliseconds spent in this
+ms/call    function and its descendents per call, if this
+	   function is profiled, else blank.
+
+name       the name of the function.  This is the minor sort
+           for this listing. The index shows the location of
+	   the function in the gprof listing. If the index is
+	   in parenthesis it shows where it would appear in
+	   the gprof listing if it were to be printed.
+
+Copyright (C) 2012-2022 Free Software Foundation, Inc.
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved.
+
+		     Call graph (explanation follows)
+
+
+granularity: each sample hit covers 4 byte(s) for 0.03% of 31.01 seconds
+
+index % time    self  children    called     name
+                                                 <spontaneous>
+[1]     99.6    0.00   30.90                 main [1]
+                0.14   30.76       1/1           backtrack() [2]
+                0.00    0.00       5/5           print(std::bitset<169ul>) [24]
+                0.00    0.00       1/1           frame_dummy [17]
+                0.00    0.00       1/5           void std::vector<Backtrack, std::allocator<Backtrack> >::_M_realloc_insert<Backtrack>(__gnu_cxx::__normal_iterator<Backtrack*, std::vector<Backtrack, std::allocator<Backtrack> > >, Backtrack&&) [25]
+-----------------------------------------------
+                             5703057             backtrack() [2]
+                0.14   30.76       1/1           main [1]
+[2]     99.6    0.14   30.76       1+5703057 backtrack() [2]
+                1.95   16.63 2182339/2182339     generate_possible_new_tiles(std::bitset<169ul>, int, std::bitset<169ul>) [3]
+                0.17   12.01 5703058/5703058     impossible(int, std::bitset<169ul>) [5]
+                0.00    0.00       4/5           void std::vector<Backtrack, std::allocator<Backtrack> >::_M_realloc_insert<Backtrack>(__gnu_cxx::__normal_iterator<Backtrack*, std::vector<Backtrack, std::allocator<Backtrack> > >, Backtrack&&) [25]
+                             5703057             backtrack() [2]
+-----------------------------------------------
+                1.95   16.63 2182339/2182339     backtrack() [2]
+[3]     59.9    1.95   16.63 2182339         generate_possible_new_tiles(std::bitset<169ul>, int, std::bitset<169ul>) [3]
+                1.35   15.24 2182339/2182339     generate_all_placements(std::bitset<169ul> const&) [4]
+                0.03    0.00 5703233/5703233     std::_Hashtable<std::bitset<169ul>, std::bitset<169ul>, std::allocator<std::bitset<169ul> >, std::__detail::_Identity, std::equal_to<std::bitset<169ul> >, std::hash<std::bitset<169ul> >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_insert_unique_node(unsigned long, unsigned long, std::__detail::_Hash_node<std::bitset<169ul>, false>*, unsigned long) [16]
+                0.01    0.00 1413195/977575737     generate_border(std::bitset<169ul> const&) [8]
+-----------------------------------------------
+                1.35   15.24 2182339/2182339     generate_possible_new_tiles(std::bitset<169ul>, int, std::bitset<169ul>) [3]
+[4]     53.5    1.35   15.24 2182339         generate_all_placements(std::bitset<169ul> const&) [4]
+               10.72    0.88 17339003/17339003     generate_translations(std::bitset<169ul> const&) [7]
+                0.11    3.53 2182339/2182339     generate_orientations(std::bitset<169ul> const&) [9]
+-----------------------------------------------
+                0.17   12.01 5703058/5703058     backtrack() [2]
+[5]     39.3    0.17   12.01 5703058         impossible(int, std::bitset<169ul>) [5]
+                3.04    8.97 71113660/71113660     flood_fill(int, int, std::bitset<169ul>) [6]
+-----------------------------------------------
+                3.04    8.97 71113660/71113660     impossible(int, std::bitset<169ul>) [5]
+[6]     38.7    3.04    8.97 71113660         flood_fill(int, int, std::bitset<169ul>) [6]
+                8.97    0.00 976162542/977575737     generate_border(std::bitset<169ul> const&) [8]
+-----------------------------------------------
+               10.72    0.88 17339003/17339003     generate_all_placements(std::bitset<169ul> const&) [4]
+[7]     37.4   10.72    0.88 17339003         generate_translations(std::bitset<169ul> const&) [7]
+                0.88    0.00 138712005/138712005     void std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > >::_M_realloc_insert<std::bitset<169ul> >(__gnu_cxx::__normal_iterator<std::bitset<169ul>*, std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > > >, std::bitset<169ul>&&) [12]
+-----------------------------------------------
+                0.01    0.00 1413195/977575737     generate_possible_new_tiles(std::bitset<169ul>, int, std::bitset<169ul>) [3]
+                8.97    0.00 976162542/977575737     flood_fill(int, int, std::bitset<169ul>) [6]
+[8]     29.0    8.98    0.00 977575737         generate_border(std::bitset<169ul> const&) [8]
+-----------------------------------------------
+                0.11    3.53 2182339/2182339     generate_all_placements(std::bitset<169ul> const&) [4]
+[9]     11.7    0.11    3.53 2182339         generate_orientations(std::bitset<169ul> const&) [9]
+                1.56    0.00 17458712/17458712     normalize(std::bitset<169ul> const&) [10]
+                1.24    0.00 8729356/8729356     rotate90(std::bitset<169ul>) [11]
+                0.69    0.00 8729356/8729356     mirror(std::bitset<169ul>) [13]
+                0.04    0.00 8697696/8697696     void std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > >::_M_realloc_insert<std::bitset<169ul> const&>(__gnu_cxx::__normal_iterator<std::bitset<169ul>*, std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > > >, std::bitset<169ul> const&) [15]
+-----------------------------------------------
+                1.56    0.00 17458712/17458712     generate_orientations(std::bitset<169ul> const&) [9]
+[10]     5.0    1.56    0.00 17458712         normalize(std::bitset<169ul> const&) [10]
+-----------------------------------------------
+                1.24    0.00 8729356/8729356     generate_orientations(std::bitset<169ul> const&) [9]
+[11]     4.0    1.24    0.00 8729356         rotate90(std::bitset<169ul>) [11]
+-----------------------------------------------
+                0.88    0.00 138712005/138712005     generate_translations(std::bitset<169ul> const&) [7]
+[12]     2.8    0.88    0.00 138712005         void std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > >::_M_realloc_insert<std::bitset<169ul> >(__gnu_cxx::__normal_iterator<std::bitset<169ul>*, std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > > >, std::bitset<169ul>&&) [12]
+-----------------------------------------------
+                0.69    0.00 8729356/8729356     generate_orientations(std::bitset<169ul> const&) [9]
+[13]     2.2    0.69    0.00 8729356         mirror(std::bitset<169ul>) [13]
+-----------------------------------------------
+                                                 <spontaneous>
+[14]     0.4    0.11    0.00                 _init [14]
+-----------------------------------------------
+                0.04    0.00 8697696/8697696     generate_orientations(std::bitset<169ul> const&) [9]
+[15]     0.1    0.04    0.00 8697696         void std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > >::_M_realloc_insert<std::bitset<169ul> const&>(__gnu_cxx::__normal_iterator<std::bitset<169ul>*, std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > > >, std::bitset<169ul> const&) [15]
+-----------------------------------------------
+                0.03    0.00 5703233/5703233     generate_possible_new_tiles(std::bitset<169ul>, int, std::bitset<169ul>) [3]
+[16]     0.1    0.03    0.00 5703233         std::_Hashtable<std::bitset<169ul>, std::bitset<169ul>, std::allocator<std::bitset<169ul> >, std::__detail::_Identity, std::equal_to<std::bitset<169ul> >, std::hash<std::bitset<169ul> >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_insert_unique_node(unsigned long, unsigned long, std::__detail::_Hash_node<std::bitset<169ul>, false>*, unsigned long) [16]
+                0.00    0.00  506943/506943      std::_Hashtable<std::bitset<169ul>, std::bitset<169ul>, std::allocator<std::bitset<169ul> >, std::__detail::_Identity, std::equal_to<std::bitset<169ul> >, std::hash<std::bitset<169ul> >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_rehash(unsigned long, unsigned long const&) [23]
+-----------------------------------------------
+                0.00    0.00       1/1           main [1]
+[17]     0.0    0.00    0.00       1         frame_dummy [17]
+-----------------------------------------------
+                0.00    0.00  506943/506943      std::_Hashtable<std::bitset<169ul>, std::bitset<169ul>, std::allocator<std::bitset<169ul> >, std::__detail::_Identity, std::equal_to<std::bitset<169ul> >, std::hash<std::bitset<169ul> >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_insert_unique_node(unsigned long, unsigned long, std::__detail::_Hash_node<std::bitset<169ul>, false>*, unsigned long) [16]
+[23]     0.0    0.00    0.00  506943         std::_Hashtable<std::bitset<169ul>, std::bitset<169ul>, std::allocator<std::bitset<169ul> >, std::__detail::_Identity, std::equal_to<std::bitset<169ul> >, std::hash<std::bitset<169ul> >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_rehash(unsigned long, unsigned long const&) [23]
+-----------------------------------------------
+                0.00    0.00       5/5           main [1]
+[24]     0.0    0.00    0.00       5         print(std::bitset<169ul>) [24]
+-----------------------------------------------
+                0.00    0.00       1/5           main [1]
+                0.00    0.00       4/5           backtrack() [2]
+[25]     0.0    0.00    0.00       5         void std::vector<Backtrack, std::allocator<Backtrack> >::_M_realloc_insert<Backtrack>(__gnu_cxx::__normal_iterator<Backtrack*, std::vector<Backtrack, std::allocator<Backtrack> > >, Backtrack&&) [25]
+-----------------------------------------------
+                0.00    0.00       2/2           OG::OG() [29]
+[26]     0.0    0.00    0.00       2         std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > >::_M_default_append(unsigned long) [26]
+-----------------------------------------------
+                0.00    0.00       1/1           _GLOBAL__sub_I_ORIGINAL_GRID [30]
+[27]     0.0    0.00    0.00       1         make_left_mask() [27]
+-----------------------------------------------
+                0.00    0.00       1/1           _GLOBAL__sub_I_ORIGINAL_GRID [30]
+[28]     0.0    0.00    0.00       1         make_right_mask() [28]
+-----------------------------------------------
+                0.00    0.00       1/1           _GLOBAL__sub_I_ORIGINAL_GRID [30]
+[29]     0.0    0.00    0.00       1         OG::OG() [29]
+                0.00    0.00       2/2           std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > >::_M_default_append(unsigned long) [26]
+-----------------------------------------------
+
+ This table describes the call tree of the program, and was sorted by
+ the total amount of time spent in each function and its children.
+
+ Each entry in this table consists of several lines.  The line with the
+ index number at the left hand margin lists the current function.
+ The lines above it list the functions that called this function,
+ and the lines below it list the functions this one called.
+ This line lists:
+     index	A unique number given to each element of the table.
+		Index numbers are sorted numerically.
+		The index number is printed next to every function name so
+		it is easier to look up where the function is in the table.
+
+     % time	This is the percentage of the `total' time that was spent
+		in this function and its children.  Note that due to
+		different viewpoints, functions excluded by options, etc,
+		these numbers will NOT add up to 100%.
+
+     self	This is the total amount of time spent in this function.
+
+     children	This is the total amount of time propagated into this
+		function by its children.
+
+     called	This is the number of times the function was called.
+		If the function called itself recursively, the number
+		only includes non-recursive calls, and is followed by
+		a `+' and the number of recursive calls.
+
+     name	The name of the current function.  The index number is
+		printed after it.  If the function is a member of a
+		cycle, the cycle number is printed between the
+		function's name and the index number.
+
+
+ For the function's parents, the fields have the following meanings:
+
+     self	This is the amount of time that was propagated directly
+		from the function into this parent.
+
+     children	This is the amount of time that was propagated from
+		the function's children into this parent.
+
+     called	This is the number of times this parent called the
+		function `/' the total number of times the function
+		was called.  Recursive calls to the function are not
+		included in the number after the `/'.
+
+     name	This is the name of the parent.  The parent's index
+		number is printed after it.  If the parent is a
+		member of a cycle, the cycle number is printed between
+		the name and the index number.
+
+ If the parents of the function cannot be determined, the word
+ `<spontaneous>' is printed in the `name' field, and all the other
+ fields are blank.
+
+ For the function's children, the fields have the following meanings:
+
+     self	This is the amount of time that was propagated directly
+		from the child into the function.
+
+     children	This is the amount of time that was propagated from the
+		child's children to the function.
+
+     called	This is the number of times the function called
+		this child `/' the total number of times the child
+		was called.  Recursive calls by the child are not
+		listed in the number after the `/'.
+
+     name	This is the name of the child.  The child's index
+		number is printed after it.  If the child is a
+		member of a cycle, the cycle number is printed
+		between the name and the index number.
+
+ If there are any cycles (circles) in the call graph, there is an
+ entry for the cycle-as-a-whole.  This entry shows who called the
+ cycle (as parents) and the members of the cycle (as children.)
+ The `+' recursive calls entry shows the number of function calls that
+ were internal to the cycle, and the calls entry for each member shows,
+ for that member, how many times it was called from other members of
+ the cycle.
+
+Copyright (C) 2012-2022 Free Software Foundation, Inc.
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved.
+
+Index by function name
+
+   [6] flood_fill(int, int, std::bitset<169ul>) [3] generate_possible_new_tiles(std::bitset<169ul>, int, std::bitset<169ul>) [23] std::_Hashtable<std::bitset<169ul>, std::bitset<169ul>, std::allocator<std::bitset<169ul> >, std::__detail::_Identity, std::equal_to<std::bitset<169ul> >, std::hash<std::bitset<169ul> >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_rehash(unsigned long, unsigned long const&)
+   [5] impossible(int, std::bitset<169ul>) [24] print(std::bitset<169ul>) [25] void std::vector<Backtrack, std::allocator<Backtrack> >::_M_realloc_insert<Backtrack>(__gnu_cxx::__normal_iterator<Backtrack*, std::vector<Backtrack, std::allocator<Backtrack> > >, Backtrack&&)
+  [27] make_left_mask()       [13] mirror(std::bitset<169ul>) [26] std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > >::_M_default_append(unsigned long)
+   [8] generate_border(std::bitset<169ul> const&) [11] rotate90(std::bitset<169ul>) [15] void std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > >::_M_realloc_insert<std::bitset<169ul> const&>(__gnu_cxx::__normal_iterator<std::bitset<169ul>*, std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > > >, std::bitset<169ul> const&)
+  [28] make_right_mask()       [2] backtrack()            [12] void std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > >::_M_realloc_insert<std::bitset<169ul> >(__gnu_cxx::__normal_iterator<std::bitset<169ul>*, std::vector<std::bitset<169ul>, std::allocator<std::bitset<169ul> > > >, std::bitset<169ul>&&)
+   [9] generate_orientations(std::bitset<169ul> const&) [10] normalize(std::bitset<169ul> const&) [14] _init
+   [7] generate_translations(std::bitset<169ul> const&) [29] OG::OG() [17] frame_dummy
+   [4] generate_all_placements(std::bitset<169ul> const&) [16] std::_Hashtable<std::bitset<169ul>, std::bitset<169ul>, std::allocator<std::bitset<169ul> >, std::__detail::_Identity, std::equal_to<std::bitset<169ul> >, std::hash<std::bitset<169ul> >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_insert_unique_node(unsigned long, unsigned long, std::__detail::_Hash_node<std::bitset<169ul>, false>*, unsigned long)

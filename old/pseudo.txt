@@ -1,0 +1,26 @@
+
+backtrack(n, past shape) {
+    para pos de todo n no board
+        para cada bloco de past shape   
+            diff = pos - bloco
+            shape = shape + diff
+            
+            if shape nao cabe no board continue 
+
+            if shape agrega todos os numeros
+                para cada bloco livre da borda
+                    backtrack(n + 1, shape + bloco)
+
+            if shape agrega todos menos um numero e esse esta na borda 
+                backtrack(n + 1, shape + numero)
+
+        para cada bloco de borda de past shape 
+            diff = pos - bloco
+            shape = shape + diff
+
+            if shape nao cabe no board continue 
+
+            if shape agrega todos menos um numero 
+                backtrack(n + 1, shape + numero)   
+            
+}
