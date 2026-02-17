@@ -6,7 +6,7 @@
 const int GRID_DIM = 13;
 const int MAX_NUM = 16;
 
-int ORIGINAL_GRID[GRID_DIM][GRID_DIM] = {
+const int ORIGINAL_GRID[GRID_DIM][GRID_DIM] = {
     {0,0,0,0,15,0,0,0,0,0,0,0,0},
     {0,0,0,0,0,0,0,11,0,0,0,0,0},
     {0,15,0,5,0,0,15,0,11,0,11,0,0},
@@ -46,5 +46,5 @@ Shape make_right_mask() {
     return m;
 }
 
-Shape mask_left_column = make_left_mask();
-Shape mask_right_column = make_right_mask();
+const Shape mask_left_column = make_left_mask();
+const Shape mask_right_column = make_right_mask();

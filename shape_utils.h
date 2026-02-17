@@ -66,7 +66,7 @@ Shape normalize(const Shape& s) {
 }
 
 
-std::vector<Shape> generate_translations(const Shape& s) {
+void generate_translations(const Shape& s, Shape* shape_list, int* qtd) {
     int min_r = GRID_DIM;
     int min_c = GRID_DIM;
     int max_r = 0;
@@ -83,63 +83,74 @@ std::vector<Shape> generate_translations(const Shape& s) {
         }
     }
 
-    std::vector<Shape> res;
+    int q = 0;
 
     for (int dr = -min_r; dr < (GRID_DIM-max_r); dr++) {
         for (int dc = -min_c; dc < (GRID_DIM-max_c); dc++) {
             int offset = GRID_DIM*dr + dc;
 
             if (offset > 0) {
-                res.push_back(s << offset);
+                shape_list[q] = (s << offset);
+                q++;
             }
             else {
-                res.push_back(s >> (-offset));
+                shape_list[q] = (s >> (-offset));
+                q++;
             }
         }
     }
 
-    return res;
+    *qtd = q;
 }
 
-std::vector<Shape> generate_orientations(const Shape& s) {
-    std::vector<Shape> orientations;
-
+void generate_orientations(const Shape& s, Shape* shape_list, int* qtd) {
     Shape current = s;
+
+    int q = 0;
 
     for (int i = 0; i < 4; i++) {
         Shape r = normalize(current);
 
         bool exists = false;
-        for (const auto& o : orientations)
-            if (o == r) exists = true;
+        for (int j = 0; j < q; j++)
+            if (shape_list[j] == r) exists = true;
 
-        if (!exists)
-            orientations.push_back(r);
+        if (!exists) {
+            shape_list[q] = (r);
+            q++;
+        }
 
         Shape m = normalize(mirror(r));
 
         exists = false;
-        for (const auto& o : orientations)
-            if (o == m) exists = true;
+        for (int j = 0; j < q; j++)
+            if (shape_list[j] == m) exists = true;
 
-        if (!exists)
-            orientations.push_back(m);
-
+        if (!exists) {
+            shape_list[q] = m;
+            q++;
+        }
         current = rotate90(current);
     }
 
-    return orientations;
+    *qtd = q;
 }
 
-std::vector<Shape> generate_all_placements(const Shape& s) {
-    std::vector<Shape> res;
+void generate_all_placements(const Shape& s, Shape* shape_list, int* qtd) {
+    Shape orientations[20];
 
-    for (const auto& orientation : generate_orientations(s)) {
-        auto translations = generate_translations(orientation);
-        res.insert(res.end(), translations.begin(), translations.end());
+    int or_size;
+    int trans_size;
+    int tot = 0;
+
+    generate_orientations(s, orientations, &or_size);
+
+    for (int i = 0; i < or_size; i++) {
+        generate_translations(orientations[i], shape_list+tot, &trans_size);
+        tot += trans_size;
     }
-    
-    return res;
+
+    *qtd = tot;
 }
 
 Shape generate_border(const Shape& s) {
